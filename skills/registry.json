@@ -1,0 +1,85 @@
+{
+  "schema_version": "iel.skill_registry/0.1",
+  "status": "public edition (specifications for manual use)",
+  "date": "2026-11-25",
+  "skills": [
+    {
+      "id": "commercial-assessment",
+      "name": "Commercial opportunity assessment",
+      "version": "0.1",
+      "owner": "Sales",
+      "product": "Chord",
+      "inputs": "Current genuine Chord decision record; customer requirements if available",
+      "procedure": "Compare eligible alternatives on quality, margin and capacity; identify missing information; preserve engine selection and review; propose only advisory actions.",
+      "outputs": "Structured recommendation, trade-offs, risks, missing evidence and next actions. Never approve or recalculate authoritative figures from prose.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    },
+    {
+      "id": "market-entry-review",
+      "name": "Market entry assessment",
+      "version": "0.1",
+      "owner": "Leadership",
+      "product": "Overture",
+      "inputs": "Versioned market dataset, criteria weights, evidence status",
+      "procedure": "Compare candidate markets; separate evidence from assumptions; inspect sensitivity and missing coverage; propose diligence.",
+      "outputs": "Ranked provisional options, evidence gaps, entry-mode hypotheses and diligence plan. No investment authorization.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    },
+    {
+      "id": "workflow-handoff",
+      "name": "Operational handoff",
+      "version": "0.1",
+      "owner": "Sales Operations",
+      "product": "Tempo",
+      "inputs": "Genuine Chord decision record and current context",
+      "procedure": "Use existing Tempo intake and routing; distinguish blocked from malformed; preserve idempotency and human hold.",
+      "outputs": "Simulated task ledger and exceptions. No real external actions or approval.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    },
+    {
+      "id": "decision-rights",
+      "name": "Organizational decision rights",
+      "version": "0.1",
+      "owner": "People and Strategy",
+      "product": "Harmony",
+      "inputs": "Proposed Harmony blueprint and current workflow context",
+      "procedure": "Identify accountable owner, consulted roles, handoff and review; distinguish proposed ownership from implemented policy.",
+      "outputs": "Proposed decision-rights analysis and pilot measures; no claims of actual employee research.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    },
+    {
+      "id": "context-pack",
+      "name": "Role-specific context preparation",
+      "version": "0.1",
+      "owner": "Knowledge steward",
+      "product": "Echo",
+      "inputs": "Verified Echo snapshot and requested role",
+      "procedure": "Select allowlisted documents, preserve exact citations, flag gaps and drift; separate reference data from instructions.",
+      "outputs": "Markdown context pack and provenance. No benchmark contamination or claims of semantic truth.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    },
+    {
+      "id": "executive-brief",
+      "name": "Executive decision briefing",
+      "version": "0.1",
+      "owner": "Leadership",
+      "product": "Command Center",
+      "inputs": "Verified outputs from relevant products; explicit assumptions",
+      "procedure": "Summarize decision, alternatives, value hypotheses, accountability, risks and next steps; label simulated or proposed results.",
+      "outputs": "One-page briefing for human review. No invented ROI, authority or live integration.",
+      "status": "draft",
+      "execution": "manual_advisory",
+      "authority": "human_review_required"
+    }
+  ]
+}
