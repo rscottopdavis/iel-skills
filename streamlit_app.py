@@ -46,6 +46,29 @@ st.info("Reusable, versioned business methods for **manual** use with an AI assi
         f"from **reference data** (untrusted, cited from the public corpus {CORPUS}). People decide; Chord's rules stay "
         "authoritative.", icon="🧭")
 
+# UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; readiness and export logic are unchanged.
+with st.container(border=True):
+    st.markdown("**What this helps you do:** pick a reusable business method (a *skill*) for an AI assistant of your "
+                "choice, check you have the right inputs and verified sources, and copy it out with its sources "
+                "clearly marked.\n\n"
+                "**How to use it**\n"
+                "1. Find a skill in the table: use **Search**, **Product** or **Owner** in the sidebar (on a phone, open it "
+                "with **»** at the top left), then choose it in **Skill**.\n"
+                "2. Read **Skill specification**: purpose, method and what the skill must never do.\n"
+                "3. In **Readiness check**, fill in the required inputs. The status changes at once to *Ready for manual "
+                "use* or *Not ready*; read *What your results mean* under it.\n"
+                "4. In **Portable export**, download the prompt as Markdown or JSON and paste it into your own AI assistant.")
+    with st.expander("Try this example · what the skills library cannot tell you"):
+        st.markdown("**Try this example (tested):** in **Skill**, choose **Role-specific context preparation "
+                    "(context-pack)** and open **Readiness check**. Expected: *Not ready*, with `echo_snapshot` and `role` "
+                    "missing. Type `Janitor` as role: still *Not ready*, because only Sales, Finance, Operations or "
+                    "Leadership have a context pack. Type `ccg-public-corpus/0.2` as echo_snapshot and `Finance` as role: "
+                    "*Ready for manual use*, with the optional `purpose` listed as not provided. To start again, clear the "
+                    "boxes or reload the page.\n\n"
+                    "**What the skills library cannot tell you:** whether an AI assistant will follow the skill or give a "
+                    "correct answer. Nothing is run here; *Ready* only means the inputs and cited sources are in place. A "
+                    "person checks every output, and Chord's rules stay authoritative.")
+
 with st.sidebar:
     q = st.text_input("Search", placeholder="e.g. margin, remediation, evidence")
     prod = st.multiselect("Product", sorted({s.meta["product"] for s in skills.values()}))
@@ -99,6 +122,20 @@ with t_ready:
         st.markdown(f"- ⛔ {b}")
     for m in r.missing_optional:
         st.markdown(f"- ◻️ Optional input not provided: `{m}` (output must list it as missing information)")
+    # UX-048-050: plain-language reading of the readiness result (values from the existing check only).
+    with st.container(border=True):
+        st.markdown("**What your results mean**")
+        if r.ready:
+            st.markdown("**Ready for manual use** means every required input is filled in and every cited source exists, "
+                        "unchanged, in the public corpus. "
+                        + (f"{len(r.missing_optional)} optional input(s) are empty; the AI's output must list them as "
+                           "missing information. " if r.missing_optional else "")
+                        + "It does **not** mean an AI will answer correctly. **Next:** open **Portable export**, paste the "
+                        "prompt into your assistant, and have a person check the result.")
+        else:
+            st.markdown(f"**Not ready:** {len(r.missing_required)} required input(s) missing, {len(r.invalid)} "
+                        f"invalid, {len(r.blocked)} blocking problem(s), as listed above. An unready skill should not be "
+                        "used, because the AI would have to guess. **Next:** fix the items marked ❌ or ⛔.")
     st.dataframe(pd.DataFrame(r.sources), hide_index=True, use_container_width=True)
     st.session_state[f"provided-{sid}"], st.session_state[f"blindv-{sid}"] = provided, blind
 
