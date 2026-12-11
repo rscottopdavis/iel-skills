@@ -22,7 +22,8 @@ KIND_NOTE = ("A reusable skill specification: instructions a person copies into 
              "not executable here, not installed in any AI provider and never run automatically.")
 
 st.set_page_config(page_title="IEL · Skills library (public)", page_icon="🧰", layout="wide")
-st.markdown('<a href="https://scottdavis.de/iel-portfolio/" target="_top" style="display:inline-block;padding:.55rem '
+st.markdown('<style>[data-testid="stCaptionContainer"]{color:#5C6A6A;opacity:1}</style>'  # captions at 5:1 contrast (WCAG AA)
+            '<a href="https://scottdavis.de/iel-portfolio/" target="_top" style="display:inline-block;padding:.55rem '
             '.85rem;margin:.5rem 0;border:1px solid #78938b;border-radius:6px;background:#fff;color:#173e3c;'
             'text-decoration:none;font-weight:600">← Back to Lab portfolio</a>', unsafe_allow_html=True)
 
