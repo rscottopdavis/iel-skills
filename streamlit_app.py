@@ -55,15 +55,13 @@ with st.container(border=True):
                 "choice, check you have the right inputs and verified sources, and copy it out with its sources "
                 "clearly marked.\n\n"
                 "**How to use it**\n"
-                "1. Find a skill in the table: use **Search**, **Product** or **Owner** in the sidebar (on a phone, open it "
-                "with **»** at the top left), then choose it in **Skill**.\n"
+                "1. Choose a **Business task** below; sidebar filters are optional.\n"
                 "2. Read **Skill specification**: purpose, method and what the skill must never do.\n"
                 "3. In **Readiness check**, fill in the required inputs. The status changes at once to *Ready for manual "
                 "use* or *Not ready*; read *What your results mean* under it.\n"
                 "4. In **Portable export**, download the prompt as Markdown or JSON and paste it into your own AI assistant.")
     with st.expander("Try this example · what the skills library cannot tell you"):
-        st.markdown("**Try this example (tested):** in **Skill**, choose **Role-specific context preparation "
-                    "(context-pack)** and open **Readiness check**. Expected: *Not ready*, with `echo_snapshot` and `role` "
+        st.markdown("**Try this example (tested):** in **Business task**, choose **Prepare trusted context for Finance or another team** and open **Readiness check**. Expected: *Not ready*, with `echo_snapshot` and `role` "
                     "missing. Type `Janitor` as role: still *Not ready*, because only Sales, Finance, Operations or "
                     "Leadership have a context pack. Type `ccg-public-corpus/0.2` as echo_snapshot and `Finance` as role: "
                     "*Ready for manual use*, with the optional `purpose` listed as not provided. To start again, clear the "
@@ -80,7 +78,24 @@ with st.sidebar:
                "documents verified")
 
 found = search(skills, q, prod or None, own or None, None)
-st.dataframe(pd.DataFrame([{"skill": s.meta["title"], "id": s.id, "type": KIND, "version": s.meta["version"],
+st.subheader("1. Choose a business task")
+st.caption("Choose a method by the work you need to do. Sidebar filters are optional.")
+TASKS = {
+    "commercial-assessment": "Assess a customer opportunity",
+    "market-entry-review": "Evaluate a new market",
+    "workflow-handoff": "Coordinate the next steps after a quote",
+    "decision-rights": "Clarify who owns a decision",
+    "context-pack": "Prepare trusted context for Finance or another team",
+    "executive-brief": "Prepare a leadership briefing",
+}
+if found:
+    options = [item.id for item in found]
+    default = options.index("context-pack") if "context-pack" in options else 0
+    sid = st.selectbox("Business task", options, index=default,
+                       format_func=lambda i: TASKS.get(i, skills[i].meta["title"]))
+    st.caption(skills[sid].meta["description"])
+with st.expander("Full skills catalogue and technical metadata"):
+    st.dataframe(pd.DataFrame([{"skill": s.meta["title"], "id": s.id, "type": KIND, "version": s.meta["version"],
                             "status": s.meta["status"], "owner": s.meta["owner"], "product": s.meta["product"],
                             "authority": s.meta["authority"], "public knowledge ready": public_ready(s)}
                            for s in found]), hide_index=True, use_container_width=True)
@@ -89,8 +104,8 @@ if not found:
     st.warning("No skills match.")
     st.stop()
 
-sid = st.selectbox("Skill", [s.id for s in found], format_func=lambda i: f"{skills[i].meta['title']} ({i})")
 s = skills[sid]
+st.subheader("2. Understand the method, prepare inputs and export")
 t_detail, t_ready, t_export, t_about = st.tabs(["Skill specification", "Readiness check", "Portable export", "About"])
 
 with t_detail:
@@ -109,6 +124,13 @@ with t_detail:
     st.markdown(s.sections["Acceptance examples"])
 
 with t_ready:
+    if sid == "context-pack":
+        st.write("Try a fictional Finance request: prepare verified company context for a colleague reviewing a quote.")
+        def load_finance_example():
+            st.session_state["in-context-pack-echo_snapshot"] = CORPUS
+            st.session_state["in-context-pack-role"] = "Finance"
+        st.button("Load Finance example", on_click=load_finance_example, key="load-finance-example")
+        st.caption("This fills two required fields only. The existing readiness check still validates them.")
     blind = st.toggle("Blind evaluation context", key=f"blind-{sid}")
     provided = {}
     for k, d in s.required:
